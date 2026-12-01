@@ -27,17 +27,23 @@ function ToggleChip({
       onClick={() => onToggle(!checked)}
       className={`flex items-center justify-between rounded-lg border px-3 py-2 text-left text-xs transition-colors ${
         checked
-          ? 'border-amber-500/60 bg-amber-500/15 text-amber-100'
-          : 'border-slate-800 bg-slate-950/70 text-slate-300 hover:border-slate-700'
+          ? 'border-amber-500/60 bg-amber-500/15 text-amber-950 dark:text-amber-100'
+          : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-300 dark:hover:border-slate-700'
       }`}
     >
       <div>
         <div className="font-medium">{label}</div>
-        {hint && <div className="text-[11px] text-slate-400">{hint}</div>}
+        {hint && (
+          <div className="text-[11px] text-slate-500 dark:text-slate-400">
+            {hint}
+          </div>
+        )}
       </div>
       <span
         className={`ml-2 h-2.5 w-2.5 shrink-0 rounded-full ${
-          checked ? 'bg-amber-400 shadow-[0_0_8px_#f59e0b]' : 'bg-slate-700'
+          checked
+            ? 'bg-amber-500 shadow-[0_0_8px_#f59e0b] dark:bg-amber-400'
+            : 'bg-slate-300 dark:bg-slate-700'
         }`}
       />
     </button>
@@ -60,12 +66,16 @@ function RankSelector<T extends 0 | 1 | 2 | 3>({
   const ranks = maxRank === 2 ? ([0, 1, 2] as const) : ([0, 1, 2, 3] as const);
 
   return (
-    <div className="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2">
+    <div className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-950/70">
       <div>
-        <div className="text-xs font-medium text-slate-200">{label}</div>
-        <div className="text-[11px] text-slate-400">{hint}</div>
+        <div className="text-xs font-medium text-slate-800 dark:text-slate-200">
+          {label}
+        </div>
+        <div className="text-[11px] text-slate-500 dark:text-slate-400">
+          {hint}
+        </div>
       </div>
-      <div className="inline-flex rounded-md border border-slate-800 bg-slate-900 p-0.5">
+      <div className="inline-flex rounded-md border border-slate-200 bg-slate-200/70 p-0.5 dark:border-slate-800 dark:bg-slate-900">
         {ranks.map((r) => (
           <button
             key={r}
@@ -74,7 +84,7 @@ function RankSelector<T extends 0 | 1 | 2 | 3>({
             className={`rounded px-2 py-0.5 text-[11px] font-semibold transition-colors ${
               value === r
                 ? 'bg-amber-500 text-slate-950'
-                : 'text-slate-400 hover:text-white'
+                : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
             }`}
           >
             {r === 0 ? 'Off' : `R${r}`}
@@ -94,21 +104,20 @@ export function BuffPanel({ buffs, onChange }: BuffPanelProps) {
   };
 
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-4 shadow-lg">
+    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900/90 dark:shadow-lg">
       <div className="mb-4 flex items-center justify-between">
         <div>
-          <h2 className="text-sm font-semibold text-white">
-            Loadout, Armor, Trinkets & Mutations
+          <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+            Loadout, Armor, Trinkets &amp; Mutations
           </h2>
-          <p className="text-xs text-slate-400">
-            Buff otomatis hanya berlaku pada senjata & musuh yang memenuhi
-            syarat.
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            Buffs automatically apply only to eligible weapons and enemies.
           </p>
         </div>
         <button
           type="button"
           onClick={() => onChange({ ...DEFAULT_BUFF_SETTINGS })}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs font-medium text-slate-300 hover:border-slate-600 hover:text-white"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-slate-400 hover:text-slate-950 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:text-white"
         >
           <RotateCcw className="h-3 w-3" />
           Reset
@@ -118,8 +127,8 @@ export function BuffPanel({ buffs, onChange }: BuffPanelProps) {
       <div className="grid gap-4 md:grid-cols-3">
         {/* Column 1: Consumables & Trinkets */}
         <div className="space-y-2">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-            Consumables & Trinkets
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Consumables &amp; Trinkets
           </div>
           <ToggleChip
             label="Liquid Rage"
@@ -145,12 +154,12 @@ export function BuffPanel({ buffs, onChange }: BuffPanelProps) {
             checked={buffs.thorsPendant}
             onToggle={(v) => update('thorsPendant', v)}
           />
-          <div className="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2">
+          <div className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-950/70">
             <div>
-              <div className="text-xs font-medium text-slate-200">
+              <div className="text-xs font-medium text-slate-800 dark:text-slate-200">
                 Candy Trinket
               </div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-[11px] text-slate-500 dark:text-slate-400">
                 +15 Flat Elemental DMG
               </div>
             </div>
@@ -159,7 +168,7 @@ export function BuffPanel({ buffs, onChange }: BuffPanelProps) {
               onChange={(e) =>
                 update('candyTrinket', e.target.value as CandyTrinketType)
               }
-              className="rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-100 focus:border-amber-500 focus:outline-none"
+              className="rounded border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900 focus:border-amber-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
             >
               <option value="None">None</option>
               <option value="Spicy">Spicy (Hot Cha)</option>
@@ -172,8 +181,8 @@ export function BuffPanel({ buffs, onChange }: BuffPanelProps) {
 
         {/* Column 2: Armor & Shield */}
         <div className="space-y-2">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-            Armor & Shield
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Armor &amp; Shield
           </div>
           <ToggleChip
             label="Fire Ant Shield"
@@ -222,7 +231,7 @@ export function BuffPanel({ buffs, onChange }: BuffPanelProps) {
 
         {/* Column 3: Mutations */}
         <div className="space-y-2">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Mutations
           </div>
           <RankSelector

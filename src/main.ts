@@ -14,7 +14,7 @@ const createWindow = () => {
     height: 840,
     minWidth: 960,
     minHeight: 640,
-    title: 'Grounded Damage Calculator',
+    title: 'Grounded Cychael',
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
     },

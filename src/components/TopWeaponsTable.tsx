@@ -58,17 +58,17 @@ export function TopWeaponsTable({
   }, [enemy, weapons, settings, categoryFilter, sortBy, limit]);
 
   return (
-    <section className="flex flex-col gap-3 rounded-xl border border-slate-800 bg-slate-900/80 p-4 shadow-lg">
+    <section className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-lg">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <Trophy className="h-4 w-4 text-amber-400" />
+          <Trophy className="h-4 w-4 text-amber-500 dark:text-amber-400" />
           <div>
-            <h2 className="text-sm font-semibold text-white">
-              Rekomendasi Senjata Terbaik vs {enemy.name}
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+              Top Recommended Weapons vs {enemy.name}
             </h2>
-            <p className="text-xs text-slate-400">
-              Otomatis memilih jalur upgrade terbaik untuk tiap senjata. Klik
-              baris untuk menganalisis detailnya.
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Automatically picks the best upgrade path for each weapon. Click
+              any row to inspect details.
             </p>
           </div>
         </div>
@@ -79,11 +79,11 @@ export function TopWeaponsTable({
             onChange={(e) =>
               setCategoryFilter(e.target.value as WeaponCategory | 'All')
             }
-            className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100 focus:border-amber-500 focus:outline-none"
+            className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-900 focus:border-amber-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           >
             {CATEGORY_FILTERS.map((cat) => (
               <option key={cat} value={cat}>
-                {cat === 'All' ? 'Semua Tipe Senjata' : cat}
+                {cat === 'All' ? 'All Weapon Types' : cat}
               </option>
             ))}
           </select>
@@ -91,31 +91,31 @@ export function TopWeaponsTable({
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortMetric)}
-            className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100 focus:border-amber-500 focus:outline-none"
+            className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-900 focus:border-amber-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           >
-            <option value="dps">Urutkan: DPS Tertinggi</option>
-            <option value="ttk">Urutkan: TTK Tercepat</option>
-            <option value="damagePerHit">Urutkan: Damage / Hit</option>
-            <option value="stamina">Urutkan: Stamina Paling Hemat</option>
+            <option value="dps">Sort: Highest DPS</option>
+            <option value="ttk">Sort: Fastest TTK</option>
+            <option value="damagePerHit">Sort: Damage / Hit</option>
+            <option value="stamina">Sort: Lowest Stamina</option>
           </select>
 
           <select
             value={limit}
             onChange={(e) => setLimit(Number(e.target.value))}
-            className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100 focus:border-amber-500 focus:outline-none"
+            className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-900 focus:border-amber-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           >
             <option value={10}>Top 10</option>
             <option value={25}>Top 25</option>
-            <option value={0}>Semua</option>
+            <option value={0}>All</option>
           </select>
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-slate-800">
+      <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
         <table className="w-full text-left text-xs">
-          <thead className="bg-slate-950 text-[11px] uppercase text-slate-400">
+          <thead className="bg-slate-100 text-[11px] uppercase text-slate-500 dark:bg-slate-950 dark:text-slate-400">
             <tr>
-              <th className="px-3 py-2.5 w-10">#</th>
+              <th className="w-10 px-3 py-2.5">#</th>
               <th className="px-3 py-2.5">Weapon</th>
               <th className="px-3 py-2.5">Best Upgrade</th>
               <th className="px-3 py-2.5">Damage Types</th>
@@ -126,7 +126,7 @@ export function TopWeaponsTable({
               <th className="px-3 py-2.5 text-right">Stamina TK</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/80">
+          <tbody className="divide-y divide-slate-200 dark:divide-slate-800/80">
             {rankings.map((entry, idx) => {
               const { weapon, best } = entry;
               const isSelected = weapon.id === selectedWeaponId;
@@ -134,21 +134,23 @@ export function TopWeaponsTable({
                 <tr
                   key={weapon.id}
                   onClick={() => onSelectMatchup(weapon.id, best.upgradePath)}
-                  className={`cursor-pointer transition-colors hover:bg-slate-800/70 ${
-                    isSelected ? 'bg-amber-500/15' : 'bg-slate-900/30'
+                  className={`cursor-pointer transition-colors hover:bg-slate-100 dark:hover:bg-slate-800/70 ${
+                    isSelected
+                      ? 'bg-amber-50 dark:bg-amber-500/15'
+                      : 'bg-white dark:bg-slate-900/30'
                   }`}
                 >
-                  <td className="px-3 py-2 font-mono text-slate-400">
+                  <td className="px-3 py-2 font-mono text-slate-500 dark:text-slate-400">
                     {idx + 1}
                   </td>
                   <td className="px-3 py-2">
                     <div className="flex items-center gap-2">
                       <TierBadge tier={weapon.tier} />
                       <div>
-                        <div className="font-semibold text-white">
+                        <div className="font-semibold text-slate-900 dark:text-white">
                           {weapon.name}
                         </div>
-                        <div className="text-[11px] text-slate-400">
+                        <div className="text-[11px] text-slate-500 dark:text-slate-400">
                           {weapon.category}
                         </div>
                       </div>
@@ -164,21 +166,21 @@ export function TopWeaponsTable({
                       ))}
                     </div>
                   </td>
-                  <td className="px-3 py-2 text-right font-mono text-slate-200">
+                  <td className="px-3 py-2 text-right font-mono text-slate-700 dark:text-slate-200">
                     {formatNum(best.weightedDamagePerHit, 2)}
                   </td>
-                  <td className="px-3 py-2 text-right font-mono font-bold text-emerald-300">
+                  <td className="px-3 py-2 text-right font-mono font-bold text-emerald-600 dark:text-emerald-300">
                     {formatNum(best.dps, 2)}
                   </td>
-                  <td className="px-3 py-2 text-right font-mono font-semibold text-amber-300">
+                  <td className="px-3 py-2 text-right font-mono font-semibold text-amber-600 dark:text-amber-300">
                     {best.hitsToKillCeil}
                   </td>
-                  <td className="px-3 py-2 text-right font-mono text-slate-300">
+                  <td className="px-3 py-2 text-right font-mono text-slate-600 dark:text-slate-300">
                     {best.ttkSeconds !== null
                       ? `${formatNum(best.ttkSeconds, 1)}s`
                       : '—'}
                   </td>
-                  <td className="px-3 py-2 text-right font-mono text-slate-400">
+                  <td className="px-3 py-2 text-right font-mono text-slate-500 dark:text-slate-400">
                     {formatNum(best.staminaToKill, 0)}
                   </td>
                 </tr>
@@ -188,10 +190,9 @@ export function TopWeaponsTable({
               <tr>
                 <td
                   colSpan={9}
-                  className="px-4 py-6 text-center text-xs text-slate-400"
+                  className="px-4 py-6 text-center text-xs text-slate-500 dark:text-slate-400"
                 >
-                  Tidak ada senjata yang cocok dengan filter Tier / Kategori
-                  saat ini.
+                  No weapons match the current Tier / Category filter.
                 </td>
               </tr>
             )}

@@ -1,20 +1,29 @@
 import type { DamageType, UpgradePath, WeaponTier } from '../data';
 
 const PATH_STYLES: Record<UpgradePath, string> = {
-  Mighty: 'bg-slate-700/80 text-slate-100 border-slate-500/50',
-  Spicy: 'bg-orange-500/20 text-orange-300 border-orange-500/40',
-  Salty: 'bg-amber-400/20 text-amber-200 border-amber-400/40',
-  Fresh: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
-  Sour: 'bg-lime-500/20 text-lime-300 border-lime-500/40',
+  Mighty:
+    'border-slate-300 bg-slate-200 text-slate-800 dark:border-slate-500/50 dark:bg-slate-700/80 dark:text-slate-100',
+  Spicy:
+    'border-orange-300 bg-orange-100 text-orange-800 dark:border-orange-500/40 dark:bg-orange-500/20 dark:text-orange-300',
+  Salty:
+    'border-amber-300 bg-amber-100 text-amber-800 dark:border-amber-400/40 dark:bg-amber-400/20 dark:text-amber-200',
+  Fresh:
+    'border-cyan-300 bg-cyan-100 text-cyan-800 dark:border-cyan-500/40 dark:bg-cyan-500/20 dark:text-cyan-300',
+  Sour: 'border-lime-300 bg-lime-100 text-lime-800 dark:border-lime-500/40 dark:bg-lime-500/20 dark:text-lime-300',
 };
 
 const DAMAGE_TYPE_STYLES: Partial<Record<DamageType, string>> = {
-  Spicy: 'bg-orange-500/20 text-orange-300 border-orange-500/40',
-  Salty: 'bg-amber-400/20 text-amber-200 border-amber-400/40',
-  Fresh: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
-  Sour: 'bg-lime-500/20 text-lime-300 border-lime-500/40',
-  TrueDamage: 'bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-500/40',
-  Explosive: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
+  Spicy:
+    'border-orange-300 bg-orange-100 text-orange-800 dark:border-orange-500/40 dark:bg-orange-500/20 dark:text-orange-300',
+  Salty:
+    'border-amber-300 bg-amber-100 text-amber-800 dark:border-amber-400/40 dark:bg-amber-400/20 dark:text-amber-200',
+  Fresh:
+    'border-cyan-300 bg-cyan-100 text-cyan-800 dark:border-cyan-500/40 dark:bg-cyan-500/20 dark:text-cyan-300',
+  Sour: 'border-lime-300 bg-lime-100 text-lime-800 dark:border-lime-500/40 dark:bg-lime-500/20 dark:text-lime-300',
+  TrueDamage:
+    'border-fuchsia-300 bg-fuchsia-100 text-fuchsia-800 dark:border-fuchsia-500/40 dark:bg-fuchsia-500/20 dark:text-fuchsia-300',
+  Explosive:
+    'border-rose-300 bg-rose-100 text-rose-800 dark:border-rose-500/40 dark:bg-rose-500/20 dark:text-rose-300',
 };
 
 export function UpgradePathBadge({ path }: { path: UpgradePath }) {
@@ -29,7 +38,8 @@ export function UpgradePathBadge({ path }: { path: UpgradePath }) {
 
 export function DamageTypeBadge({ type }: { type: DamageType }) {
   const style =
-    DAMAGE_TYPE_STYLES[type] ?? 'bg-slate-800 text-slate-300 border-slate-700';
+    DAMAGE_TYPE_STYLES[type] ??
+    'border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300';
   return (
     <span
       className={`inline-flex items-center rounded border px-1.5 py-0.5 text-[11px] font-medium ${style}`}
@@ -43,12 +53,12 @@ export function TierBadge({ tier }: { tier: WeaponTier | 4 }) {
   const label = tier === 'u' ? 'U' : `T${tier}`;
   const style =
     tier === 4
-      ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+      ? 'border-rose-300 bg-rose-100 text-rose-800 dark:border-rose-500/40 dark:bg-rose-500/20 dark:text-rose-300'
       : tier === 3
-        ? 'bg-purple-500/20 text-purple-300 border-purple-500/40'
+        ? 'border-purple-300 bg-purple-100 text-purple-800 dark:border-purple-500/40 dark:bg-purple-500/20 dark:text-purple-300'
         : tier === 2
-          ? 'bg-sky-500/20 text-sky-300 border-sky-500/40'
-          : 'bg-slate-800 text-slate-300 border-slate-700';
+          ? 'border-sky-300 bg-sky-100 text-sky-800 dark:border-sky-500/40 dark:bg-sky-500/20 dark:text-sky-300'
+          : 'border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300';
   return (
     <span
       className={`inline-flex items-center rounded border px-1.5 py-0.5 text-[11px] font-semibold ${style}`}
