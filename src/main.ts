@@ -10,8 +10,11 @@ if (started) {
 const createWindow = () => {
   // Create the browser window.
   const mainWindow = new BrowserWindow({
-    width: 800,
-    height: 600,
+    width: 1280,
+    height: 840,
+    minWidth: 960,
+    minHeight: 640,
+    title: 'Grounded Damage Calculator',
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
     },
